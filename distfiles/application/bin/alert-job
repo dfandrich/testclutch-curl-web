@@ -10,7 +10,7 @@ readonly LOGCMDNOLVL='systemd-cat --level-prefix=false --priority=warning'
 readonly MAXAGE="$((15 * 3600))"
 
 # Minimum amount of space in KiB before warning
-readonly MINSPACE=900000
+readonly MINSPACE=1000000
 
 $LOGCMDNOLVL echo Starting alert check
 
