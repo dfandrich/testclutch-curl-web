@@ -12,7 +12,6 @@ import os
 import subprocess
 import sys
 
-
 # Dump the raw values at the end
 DEBUG = False
 
