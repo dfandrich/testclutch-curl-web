@@ -26,6 +26,13 @@ ln -s "$XDG_DATA_HOME/reports" "$HOME/ROOT/static"
 # run more than once
 EDITOR="$(dirname "$0")"/install-cron-jobs crontab -e
 
+# Massage the Python binary bang path
+# Starting with about the Apache 2.4.71 Python 3.14.10 Jelastic container
+# (2026-11), /usr/bin/python3 no longer points to the correct Python version
+# but rather the base container version, which is considerably older.
+# Hopefully, this is a temporary workaround.
+sed -i -e 's@/usr/bin/python3\>@/usr/bin/python@g' "$HOME"/ROOT/application/python/bin/*
+
 ###############################
 # Next, set up the nonvolatile data storage container
 # This only needs to be done once, when the web app is first configured, and
