@@ -50,10 +50,11 @@ jobs:
             python3-flake8-comprehensions python3-flake8-deprecated python3-flake8-docstrings
             python3-flake8-import-order python3-flake8-mutable python3-flake8-noqa
             python3-flake8-quotes &&
-            python3 -m pip install --break-system-packages pytype
+            python3 -m pip install --break-system-packages pyrefly pytype
       - name: 'lint'
         run: |
             flake8 --max-line-length=100 --ignore=D100,D103,W503 distfiles/*.py distfiles/application/config/testclutchrc
+            pyrefly check --python-version=3.10 -p basic --check-unannotated-defs --progress-bar=no distfiles/*.py scripts/*.py
             pytype distfiles/*.py scripts/*.py
             tidy -qe distfiles/*.html
             shellcheck --shell=bash -e SC1091 distfiles/application/bin/{install-cron-jobs,clean-cache-job,post-deploy,setup-vars}
