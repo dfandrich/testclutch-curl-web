@@ -25,7 +25,7 @@ disabled_job_hours = 24 * 6  # 6 days
 test_results_count_max_urls = 110
 
 # Which origins need to be checked before commenting on a PR
-pr_comment_origins = frozenset(('circle', 'gha'))
+pr_comment_origins = frozenset({'appveyor', 'gha'})
 
 # URL to use for Test Clutch in PR comments
 pr_comment_url = 'https://testclutch.curl.se/'

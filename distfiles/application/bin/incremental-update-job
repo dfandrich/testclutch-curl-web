@@ -76,7 +76,7 @@ fi
 echo $$ > "$LOCKFILE"
 
 # Download logs
-$LOGCMD tcingestlog $VERBOSITY $DRY --origin=circle --howrecent $HOURS || $LOGFAILURE
+$LOGCMD tcingestlog $VERBOSITY $DRY --origin=appveyor --account=curlorg --howrecent $HOURS || $LOGFAILURE
 $LOGCMD tcingestlog $VERBOSITY $DRY --origin=curlauto --howrecent $HOURS || $LOGFAILURE
 if [[ -r "$XDG_DATA_HOME/auth/ghatoken" ]]; then
     $LOGCMD tcingestlog $VERBOSITY $DRY --origin=gha --authfile "$XDG_DATA_HOME/auth/ghatoken" --howrecent $HOURS || $LOGFAILURE

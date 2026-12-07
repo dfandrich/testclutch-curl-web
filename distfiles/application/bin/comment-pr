@@ -52,7 +52,7 @@ else
     ###########
     # Read test logs for all configured CI services
 
-    $LOGCMD tcanalyzepr $VERBOSITY --gather-analysis --origin=circle --pr $PRS || $LOGFAILURE
+    $LOGCMD tcanalyzepr $VERBOSITY --gather-analysis --origin=appveyor --account curlorg --pr $PRS || $LOGFAILURE
     $LOGCMD tcanalyzepr $VERBOSITY --gather-analysis --origin=gha --authfile "$XDG_DATA_HOME/auth/ghatoken" --pr $PRS || $LOGFAILURE
 
     ###########
